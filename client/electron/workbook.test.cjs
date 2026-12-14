@@ -43,6 +43,9 @@ test('conflicting or changed workbook rows are not overwritten', () => {
 	assert.throws(() => changeWorkbook(fixture(), state, { stations, bookings: [booking, { ...booking, id: 8 }] }), /already exists/);
 });
 
-test('deleting a calendar booking leaves its workbook history unchanged', () => {
-	assert.equal(changeWorkbook(fixture(), state, { stations, bookings: [] }), null);
+test('deleting a calendar booking removes its matching row and preserves other data', () => {
+	const result = rows(changeWorkbook(fixture(), state, { stations, bookings: [] }));
+	assert.equal(result.rows[1][0], '');
+	assert.equal(result.rows[2][0], 8);
+	assert.equal(result.workbook.Sheets.Equipment.A1.v, 'Keep this sheet');
 });
