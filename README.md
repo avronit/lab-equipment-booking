@@ -15,6 +15,8 @@ Install Node.js 20+, npm, and the .NET 8 SDK. A local PostgreSQL instance is req
 
 The API rejects overlapping reservations on the same instrument. The React client supports equipment search/status, weekly/monthly calendar views, editing and deleting bookings, and user/equipment Excel/PDF reports. Select a calendar event to edit its details and save the changes.
 
+For an existing PostgreSQL database, run `database/003-add-mini-calvet.sql` to add C80 Mini Calvet without changing existing bookings. Browser-local and desktop installations add it automatically when updated.
+
 ## Desktop bookings and Excel
 
 The desktop build uses `Documents\Bookit\bookit-local.json` and saves new bookings in `Documents\Bookit\booking-data\LAB_EQUIPMENT_YYYY_MM.xlsx`, using the booking's local start month. Editing a monthly booking moves its Excel row if its start month changes. Bookings already in `LAB_EQUIPMENT_ALL_2026_old.xlsx` remain in that workbook when edited. The `All bookings` sheet records the date and duration, while the calendar keeps the full start and end times. Existing rows, the Client and Material columns, and other sheets are preserved. Deleting a calendar booking also clears its matching Excel row, including any Client and Material values on that row. Backups of changed workbooks are kept beside them. Close workbooks in Excel before saving; a missing or conflicting booking row or a locked workbook is reported instead of silently replacing data. Existing installations must archive and, if necessary, repair the original workbook before switching to monthly files.

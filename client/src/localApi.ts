@@ -1,7 +1,8 @@
 import { Booking, BookingInput, ReportRow, Station } from './types';
 import { updateBookingState, validateBooking } from './bookingState';
+import { addMiniCalvet } from './stations';
 
-const load = () => window.bookitLocal.load();
+const load = async () => { const state = await window.bookitLocal.load(); return { ...state, stations: addMiniCalvet(state.stations) }; };
 const save = (state: { stations: Station[]; bookings: Booking[] }) => window.bookitLocal.save(state);
 
 export const getLocalStations = async () => (await load()).stations;

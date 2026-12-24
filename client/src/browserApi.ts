@@ -1,10 +1,11 @@
 import { Booking, BookingInput, ReportRow, Station } from './types';
 import { updateBookingState, validateBooking } from './bookingState';
+import { addMiniCalvet } from './stations';
 
 const key = 'lab-equipment-booking-state';
 const defaultStations: Station[] = ['Sensys', 'C80 Calvet', 'Calvet DC', 'Alexsys', 'Themys LV', 'Themys', 'Labsys STA', 'STA449 Jupiter', 'DSC404', 'STA509 Jupiter', 'MicroDSC III', 'MicroDSC VII', 'DSC131', 'LFA467 HyperFlash', 'LFA467 HT HyperFlash', 'LFA427 HT HyperFlash', 'DIL L75 Horizontal', 'DIL L75 Vertical', 'DIL Vertical Combined with TGA-TOM', 'Levitation'].map((name, index) => ({ id: index + 1, name, status: 'Available' }));
 type State = { stations: Station[]; bookings: Booking[] };
-const load = (): State => { const stored = localStorage.getItem(key); return stored === null ? { stations: defaultStations, bookings: [] } : JSON.parse(stored) as State; };
+const load = (): State => { const stored = localStorage.getItem(key); const state: State = stored === null ? { stations: defaultStations, bookings: [] } : JSON.parse(stored) as State; return { ...state, stations: addMiniCalvet(state.stations) }; };
 const save = (state: State) => localStorage.setItem(key, JSON.stringify(state));
 export const getBrowserStations = async () => load().stations;
 export const getBrowserBookings = async () => { const state = load(); return state.bookings.map(booking => ({ ...booking, station: state.stations.find(station => station.id === booking.stationId) })); };
